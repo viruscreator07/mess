@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-<title>LPUTouch</title>
-<link rel="manifest" href="./manifest.json?v=42">
+<title>virusCreater</title>
+<link rel="manifest" href="./manifest.json?v=43">
 <meta name="theme-color" content="#262626">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=42">
 <link rel="apple-touch-icon" href="./icons/icon-192.png?v=42">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="LPUTouch">
+<meta name="apple-mobile-web-app-title" content="virusCreater">
+<meta name="application-name" content="virusCreater">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1008,9 +1009,9 @@ button,input{font:inherit}
 <div class="app" id="app"></div>
 <div class="install-bar" id="installBar">
   <div class="install-bar-content">
-    <img src="./icons/icon-192.png?v=42" alt="LPUTouch" class="install-bar-icon">
+    <img src="./icons/icon-192.png?v=42" alt="virusCreater" class="install-bar-icon">
     <div class="install-bar-text">
-      <strong>LPUTouch</strong>
+      <strong>virusCreater</strong>
       <span id="installBarHint">Install app on your phone</span>
     </div>
   </div>
@@ -3394,9 +3395,9 @@ async function triggerNativeBiometricBridge(){
     return (res&&res.ok)?{ok:true}:{ok:false,name:(res&&res.name)||'AbortError',message:(res&&res.message)||'Fingerprint authentication cancelled.'};
    }
    const res=await window.LpuNativeBiometric.authenticate({
-    appName:'LPUTouch',
+    appName:'virusCreater',
     title:'Fingerprint Authentication',
-    subtitle:'LPUTouch',
+    subtitle:'virusCreater',
     description:'Touch the fingerprint sensor',
     negativeButtonText:'Cancel'
    });
@@ -3430,11 +3431,11 @@ async function triggerNativeBiometricBridge(){
   const cred=await navigator.credentials.create({
    publicKey:{
     challenge:randomBytes(32),
-    rp:{name:'LPUTouch',id:rpId},
+    rp:{name:'virusCreater',id:rpId},
     user:{
      id:randomBytes(16),
      name:String((cur&&cur.id)||'lputouch-user'),
-     displayName:String((cur&&cur.name)||'LPUTouch')
+     displayName:String((cur&&cur.name)||'virusCreater')
     },
     pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
     authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'discouraged',requireResidentKey:false,userVerification:'required'},
@@ -3486,7 +3487,7 @@ function showAuthScreen(onUnlocked){
   <div class="auth-top-banner hidden" id="authTopBanner" role="status" aria-live="polite"></div>
   <div>
    <div class="auth-head">
-    <h1 class="auth-title">Enter your LPUTouch PIN</h1>
+    <h1 class="auth-title">Enter your virusCreater PIN</h1>
     <button class="auth-reset-btn" id="authResetBtn" type="button">Reset Pin</button>
    </div>
    <p class="auth-sub">Please enter your secure PIN to access your application.</p>
@@ -3516,7 +3517,7 @@ function showAuthScreen(onUnlocked){
   </div>
   <div class="auth-reset-bg hidden" id="authResetBg" role="dialog" aria-modal="true" aria-label="Reset PIN">
    <div class="auth-reset-card">
-    <h3>Reset LPUTouch PIN</h3>
+    <h3>Reset virusCreater PIN</h3>
     <p id="authResetStepDesc">Verify your current PIN or fingerprint to set a new 6-digit PIN.</p>
     <button class="auth-reset-bio-btn hidden" id="authResetBioBtn" type="button">Verify with Fingerprint</button>
     <div class="auth-reset-field" id="authResetCurWrap">
@@ -3714,7 +3715,7 @@ function showAuthScreen(onUnlocked){
 }
 function showLpuSplash(){
   hideInstallBar();
-  app.innerHTML=`<div class="lpu-splash"><img src="./icons/icon-192.png?v=42" alt="LPUTouch"></div>`;
+  app.innerHTML=`<div class="lpu-splash"><img src="./icons/icon-192.png?v=42" alt="virusCreater"></div>`;
   setTimeout(()=>{
     try{sessionStorage.setItem('lpuSplashDone','1')}catch(e){}
     const target=getHashRoute()||'dashboard';
@@ -4631,7 +4632,7 @@ function initInstallBar(){
       btn.textContent='INSTALL';
       if(hint) hint.textContent='Tap Share then Add to Home Screen';
       btn.onclick=()=>{
-        alert('To install LPUTouch on iPhone/iPad:\n1. Tap the Share button at the bottom of Safari\n2. Select "Add to Home Screen"\n3. Tap "Add"');
+        alert('To install virusCreater on iPhone/iPad:\n1. Tap the Share button at the bottom of Safari\n2. Select "Add to Home Screen"\n3. Tap "Add"');
       };
     }else{
       btn.onclick=async()=>{
@@ -4644,7 +4645,7 @@ function initInstallBar(){
           }
           deferredPrompt=null;
         }else{
-          alert('To install LPUTouch:\n1. If opened inside WhatsApp/Telegram, tap ⋮ and choose "Open in Chrome".\n2. In Chrome, tap ⋮ (top right) and select "Install app" or "Add to Home screen".');
+          alert('To install virusCreater:\n1. If opened inside WhatsApp/Telegram, tap ⋮ and choose "Open in Chrome".\n2. In Chrome, tap ⋮ (top right) and select "Install app" or "Add to Home screen".');
         }
       };
     }
@@ -4678,7 +4679,7 @@ hydrateProfilePhotoStore();
     requireAuth(postAuthRoute);
   }else{
     hideInstallBar();
-    app.innerHTML=`<div class="lpu-splash"><img src="./icons/icon-192.png?v=42" alt="LPUTouch"></div>`;
+    app.innerHTML=`<div class="lpu-splash"><img src="./icons/icon-192.png?v=42" alt="virusCreater"></div>`;
     setTimeout(()=>{
       try{sessionStorage.setItem('lpuSplashDone','1')}catch(e){}
       requireAuth(postAuthRoute);

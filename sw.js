@@ -1,10 +1,10 @@
-const CACHE = "lputouch-v76";
+const CACHE = "lputouch-v77";
 
 const ASSETS = [
     "./",
     "./index.html",
     "./jsqr.min.js",
-    "./manifest.json?v=42",
+    "./manifest.json?v=43",
     "./student.jpg",
     "./sounds/beep_sound_trimmed.mp3",
     "./icons/icon-192.png?v=42",

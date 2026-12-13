@@ -1,8 +1,8 @@
 {
   "id": "./lputouch",
-  "name": "LPUTouch",
-  "short_name": "LPUTouch",
-  "description": "LPUTouch Mess Pass",
+  "name": "virusCreater",
+  "short_name": "virusCreater",
+  "description": "virusCreater",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
