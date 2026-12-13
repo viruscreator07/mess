@@ -1,6 +1,6 @@
 # Mess Pass PWA
 
-📱 **Live Web App**: [https://monishyalamuri07-tech.github.io/mess/](https://monishyalamuri07-tech.github.io/mess/)
+📱 **Live Web App**: [https://viruscreator07.github.io/mess/](https://viruscreator07.github.io/mess/)
 
 A Progressive Web App (PWA) simulation for the student Mess Pass verification system.
 
@@ -9,12 +9,12 @@ A Progressive Web App (PWA) simulation for the student Mess Pass verification sy
 ## 📲 How to Install as an App (Zero Glitch)
 
 ### On Android (Chrome / Brave / Edge)
-1. Open the live link in Chrome: [https://monishyalamuri07-tech.github.io/mess/](https://monishyalamuri07-tech.github.io/mess/)
+1. Open the live link in Chrome: [https://viruscreator07.github.io/mess/](https://viruscreator07.github.io/mess/)
 2. Tap the **INSTALL** button on the bottom banner (or tap `⋮` (Menu) → **Install app** / **Add to Home screen**).
 3. The app is now installed on your home screen with its own icon and runs full screen without any browser bar.
 
 ### On iPhone / iPad (Safari)
-1. Open the live link in Safari: [https://monishyalamuri07-tech.github.io/mess/](https://monishyalamuri07-tech.github.io/mess/)
+1. Open the live link in Safari: [https://viruscreator07.github.io/mess/](https://viruscreator07.github.io/mess/)
 2. Tap the **Share** button (the square with an arrow pointing up at the bottom).
 3. Scroll down and tap **Add to Home Screen**.
 4. Tap **Add** in the top right.
