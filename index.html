@@ -948,16 +948,23 @@ button,input{font:inherit}
 .lpu-skel-line{height:11px;background:linear-gradient(90deg,#EAEAEA 0%,#F5F5F5 45%,#DCDCDC 55%,#EAEAEA 100%);background-size:200% 100%;animation:lpuShimmer 1.3s ease-in-out infinite}
 .lpu-skel-line.short{width:56%}
 .lpu-skel-line.long{width:95%;margin-top:10px}
-.lpu-prof-wrap{background:var(--lpu-main-bg);min-height:calc(100dvh - 52px);padding:12px 12px 24px}
-.lpu-prof-hero{background:var(--lpu-grad-primary);padding:20px 16px;text-align:center;color:var(--lpu-text);border-radius:14px;margin-bottom:14px;box-shadow:0 3px 10px rgba(253,125,115,.18)}
-.lpu-prof-card{background:var(--lpu-card-bg);border:1px solid var(--lpu-border);border-radius:12px;overflow:hidden;margin-bottom:14px;box-shadow:0 2px 6px rgba(50,50,50,.05)}
-.lpu-prof-sec-title{background:#252525;color:var(--lpu-white);text-align:center;font-size:15px;font-weight:500;padding:9px 12px}
-.lpu-prof-block{padding:14px 16px;background:var(--lpu-card-bg)}
-.lpu-prof-row{margin-bottom:13px;font-size:14px;line-height:1.38}
+.lpu-prof-wrap{background:#FFFFFF;min-height:calc(100dvh - 52px);padding:10px 12px 24px}
+.lpu-prof-hero{background:var(--lpu-grad-primary);padding:16px 8px 14px;text-align:center;color:#000000;border-radius:4px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.lpu-prof-avatar{width:min(210px,62vw);height:auto;aspect-ratio:210/212;border-radius:12px;overflow:hidden;margin:0 auto 10px;background:#FFFFFF;cursor:pointer}
+.lpu-prof-avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
+.lpu-prof-name{font-size:16px;font-weight:400;color:#000000;margin:2px 0 3px;line-height:1.3}
+.lpu-prof-course{font-size:clamp(10.5px,3.15vw,13.5px);font-weight:400;color:#000000;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lpu-prof-card{background:#FFFFFF;border:1px solid #EEEEEE;border-radius:0;overflow:hidden;margin-bottom:12px;box-shadow:none}
+.lpu-prof-sec-title{background:#303030;color:#FFFFFF;text-align:center;font-size:15px;font-weight:500;padding:10px 12px;border-radius:0}
+.lpu-prof-block{padding:12px 14px;background:#FFFFFF}
+.lpu-prof-row{margin-bottom:10px;font-size:13.5px;line-height:1.35}
 .lpu-prof-row:last-child{margin-bottom:0}
-.lpu-prof-row strong{display:block;color:var(--lpu-text);font-weight:600;margin-bottom:2px}
-.lpu-prof-row span{color:var(--lpu-muted);font-weight:400}
-.lpu-qr-pill{background:var(--lpu-nav-active);color:var(--lpu-white);border:0;border-radius:6px;padding:5px 10px;font-size:13.5px;font-weight:600;cursor:pointer;line-height:1.15}
+.lpu-prof-row strong{display:block;color:#707070;font-weight:400;margin-bottom:2px}
+.lpu-prof-row span{color:#858585;font-weight:400}
+.lpu-prof-page .lpu-sub-head{background:#303030;padding:0 10px}
+.lpu-prof-page .lpu-sub-back{display:inline-flex;align-items:center;justify-content:center;padding:4px}
+.lpu-prof-page .back-arrow{width:32px;height:32px;stroke-width:2.5px;color:#FFFFFF;display:block}
+.lpu-qr-pill{background:var(--lpu-nav-active);color:#FFFFFF;border:0;border-radius:4px;padding:7px 10px;font-size:13.5px;font-weight:500;cursor:pointer;line-height:1.15;box-shadow:0 1px 4px rgba(0,0,0,.28)}
 .lpu-qr-sheet{width:100%;max-width:340px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .lpu-qr-sheet-head{background:#262626;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
 @keyframes skelShimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
@@ -4007,9 +4014,9 @@ function openLpuSubpage(title,innerHtml,rightBtnHtml,routeId,skipHistory){
   hideInstallBar();
   if(routeId) setAppRoute(routeId,{skipHistory:!!skipHistory});
   try{window.scrollTo(0,0)}catch(e){}
-  app.innerHTML=`<div class="lpu-shell" style="padding-bottom:16px">
+  app.innerHTML=`<div class="lpu-shell${routeId==='profile'?' lpu-prof-page':''}" style="padding-bottom:16px">
     <div class="lpu-sub-head">
-      <button class="lpu-sub-back" type="button" onclick="navigateBack(()=>showLpuHome('dashboard'))">←</button>
+      <button class="lpu-sub-back" type="button" onclick="navigateBack(()=>showLpuHome('dashboard'))">${routeId==='profile'?'<svg class="back-arrow" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>':'←'}</button>
       <h2 class="lpu-sub-title">${esc(title)}</h2>
       ${rightBtnHtml||'<span class="lpu-sub-action"></span>'}
     </div>
@@ -4318,23 +4325,20 @@ function openLpuProfile(skipHistory,noticeMsg){
   openLpuSubpage('Profile',`
     <div class="lpu-prof-wrap">
       <div class="lpu-prof-hero">
-        <div class="lpu-drawer-avatar" id="lpuProfileAvatar" onclick="onLpuProfileAvatarTap()" style="width:78px;height:78px"><img src="${profile.photo}" alt="Profile"></div>
-        <div style="font-size:17px;font-weight:700">${esc(cleanProfileField(profile.name))}</div>
-        <div style="font-size:15px;font-weight:500;margin:2px 0">${esc(cleanProfileField(profile.id))}</div>
-        <div style="font-size:13px">${esc(progStr)}</div>
+        <div class="lpu-prof-avatar" id="lpuProfileAvatar" onclick="onLpuProfileAvatarTap()"><img src="${profile.photo}" alt="Profile"></div>
+        <div class="lpu-prof-name">${esc(cleanProfileField(profile.name))}</div>
+        <div class="lpu-prof-course">${esc(progStr)}</div>
       </div>
       <div class="lpu-prof-card">
         <div class="lpu-prof-sec-title">Basic</div>
         <div class="lpu-prof-block">
-          <div class="lpu-prof-row"><strong>Student Name</strong><span>${esc(cleanProfileField(profile.name))}</span></div>
-          <div class="lpu-prof-row"><strong>Registration Number</strong><span>${esc(cleanProfileField(profile.id))}</span></div>
           <div class="lpu-prof-row"><strong>Father's Name</strong><span>${esc(cleanProfileField(profile.father))}</span></div>
           <div class="lpu-prof-row"><strong>Mother's Name</strong><span>${esc(cleanProfileField(profile.mother))}</span></div>
           <div class="lpu-prof-row"><strong>Permanent Address</strong><span>${esc(permAddress)}</span></div>
           <div class="lpu-prof-row"><strong>Correspondence Address</strong><span>${esc(corrAddress)}</span></div>
-          <div class="lpu-prof-row"><strong>Contact Number</strong><span>${esc(contactNo)}</span></div>
+          <div class="lpu-prof-row"><strong>Contact No.</strong><span>${esc(contactNo)}</span></div>
           <div class="lpu-prof-row"><strong>Email</strong><span>${esc(emailVal)}</span></div>
-          <div class="lpu-prof-row"><strong>Date of Birth</strong><span>${esc(dobVal)}</span></div>
+          <div class="lpu-prof-row"><strong>Date Of Birth</strong><span>${esc(dobVal)}</span></div>
           <div class="lpu-prof-row"><strong>Student Gender</strong><span>${esc(genderVal)}</span></div>
         </div>
       </div>
