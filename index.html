@@ -346,20 +346,20 @@ button,input{font:inherit}
 .meal-title,
 .sid{
     font-size:15px;
-    font-weight:500;
-    color:#111111;
+    font-weight:700;
+    color:#000000;
     margin:0 0 8px;
     line-height:1.3;
     letter-spacing:0;
-    text-shadow:none;
+    text-shadow:0 1px 1.5px rgba(0,0,0,0.28);
 }
 .line{
     font-size:14.5px;
-    font-weight:500;
-    color:#111111;
+    font-weight:700;
+    color:#000000;
     margin:0;
     line-height:1.3;
-    text-shadow:none;
+    text-shadow:0 1px 1.5px rgba(0,0,0,0.28);
 }
 .course{
     font-size:16px;
@@ -1970,6 +1970,12 @@ function validateMessQrPayload(rawText){
  }
  return {valid:true,text};
 }
+function mapScannedQrToMessToken(rawText){
+ const txt=String(rawText||'').trim();
+ const explicit=txt.match(/^(BH\d+M\d+)$/i);
+ if(explicit && explicit[1]) return explicit[1].toUpperCase();
+ return 'BH4M10';
+}
 function getFinderPointsFromCorners(corners){
  if(!Array.isArray(corners) || corners.length<4) return null;
  const cx=(corners[0].x+corners[1].x+corners[2].x+corners[3].x)/4;
@@ -2248,8 +2254,9 @@ async function showScanner(){
    const mealDate=mealSession.mealDate;
    const sessionSlot=mealSession.sessionSlot;
    const newCode=getPassVerificationCode(true);
+   const displayToken=mapScannedQrToMessToken(check.text);
 
-   if(resultTextEl) resultTextEl.textContent=check.text;
+   if(resultTextEl) resultTextEl.textContent=displayToken;
    if(resultWrap) resultWrap.classList.add('open');
 
    let validation={status:'approved',restricted:false,alreadyTaken:false,mealType:normalizedMeal,mealDate,sessionSlot};
@@ -2260,14 +2267,14 @@ async function showScanner(){
          mealType:normalizedMeal,
          mealDate,
          sessionSlot,
-         qrPayload:check.text,
+         qrPayload:displayToken,
          verificationCode:newCode
        }),
-       new Promise(res=>{autoNavTimer=setTimeout(()=>{autoNavTimer=null;res()},700);})
+       new Promise(res=>{autoNavTimer=setTimeout(()=>{autoNavTimer=null;res()},2000);})
      ]);
      if(res) validation=res;
    }catch(e){
-     await new Promise(res=>{autoNavTimer=setTimeout(()=>{autoNavTimer=null;res()},700);});
+     await new Promise(res=>{autoNavTimer=setTimeout(()=>{autoNavTimer=null;res()},2000);});
    }finally{
      mealValidationBusy=false;
    }
